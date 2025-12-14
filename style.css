@@ -1,0 +1,777 @@
+/* Paleta de Cores Delicadas */
+:root {
+    --primary-color: #ff9aa2; /* Rosa Pálido */
+    --secondary-color: #ffb7b2; /* Salmão Suave */
+    --accent-color: #c7d2eb; /* Azul-Lavanda Suave */
+    --highlight-color: #b5e4cf; /* Verde Menta Claro (Metas) */
+    
+    --background-color: #fffde7; /* Amarelo Clarinho */
+    --card-background: #ffffff; /* Branco puro */
+    --text-color: #555555;
+    
+    --success-color: #8ac926; 
+    --success-fade: rgba(181, 228, 207, 0.4); 
+    --failure-color: #ff7f51; 
+    --calendar-event-color: #92b4a7; /* Cor para eventos no calendário */
+}
+
+/* --- ESTILIZAÇÃO DE FONTES E LAYOUT GERAL --- */
+body {
+    font-family: 'Quicksand', sans-serif; 
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif; 
+    font-weight: 700;
+}
+
+.header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.planner-container {
+    display: flex;
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 15px;
+    gap: 25px;
+}
+
+.left-sidebar {
+    flex: 1 1 300px; 
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.daily-planner {
+    flex: 3 1 700px; 
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ALTERADO: Recompensas */
+.reward-counter-box {
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.reward-counter-box h3 {
+    margin: 0;
+    font-size: 1.3em;
+}
+
+.day-card {
+    background-color: var(--card-background);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.daily-flex-container { 
+    display: flex;
+    gap: 20px;
+}
+
+.daily-section {
+    flex: 1;
+}
+
+.day-title {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+
+/* --- SEÇÃO DE METAS --- */
+.goals-section {
+    background-color: var(--highlight-color); 
+    color: var(--text-color);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.goals-section h2 {
+    color: var(--primary-color);
+    font-size: 1.8em; 
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+/* Estilo para itens de meta e tarefa editáveis */
+.goal-item, .task-item {
+    display: flex; 
+    align-items: center;
+    gap: 15px;
+    padding-right: 45px;
+    position: relative;
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.1); 
+    padding: 10px 0;
+}
+
+.goal-item .complete-goal-checkbox, .task-item .complete-task-checkbox {
+    flex-shrink: 0; 
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+    order: -1; 
+}
+
+.goal-item textarea {
+    border: none;
+    background-color: var(--highlight-color); 
+    padding: 5px; 
+    resize: none; 
+    overflow: hidden; 
+    width: 100%;
+    min-height: 40px; 
+    box-sizing: border-box; 
+    font-size: 1.2em; 
+    font-family: 'Quicksand', sans-serif;
+    flex-grow: 1; 
+    transition: background-color 0.3s;
+}
+
+.goal-item textarea:focus {
+    background-color: color-mix(in srgb, var(--highlight-color) 80%, #ffffff); 
+    border: 1px solid var(--primary-color);
+}
+
+.goal-item.completed textarea {
+    background-color: color-mix(in srgb, var(--highlight-color) 80%, #ffffff); 
+    color: #888;
+    text-decoration: line-through;
+}
+
+
+/* --- SEÇÃO DE PRODUTIVIDADE E HUMOR --- */
+
+.productivity-ruler-container {
+    padding: 10px 0;
+    text-align: center;
+}
+
+#productivity-slider {
+    width: 100%;
+    height: 10px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: linear-gradient(to right, 
+        var(--failure-color), 
+        #ffc94b, 
+        var(--accent-color), 
+        var(--highlight-color), 
+        var(--success-color)
+    );
+    border-radius: 5px;
+    margin: 10px 0;
+}
+
+#productivity-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    cursor: pointer;
+    border: 3px solid white;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+.productivity-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8em;
+    color: #777;
+    margin-top: -5px;
+}
+
+.current-productivity-text {
+    font-size: 1.2em;
+    font-weight: 700;
+    margin-top: 15px;
+}
+
+/* ESTILOS DE HUMOR */
+.mood-options {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    flex-wrap: wrap;
+    gap: 10px; 
+}
+
+.mood-option {
+    cursor: pointer;
+    padding: 10px;
+    transition: transform 0.2s, background-color 0.2s;
+    border-radius: 50%;
+    background-color: transparent;
+    text-align: center; 
+    flex-basis: 70px; 
+}
+
+.mood-option .emoji {
+    font-size: 2.5em; 
+    display: block; 
+    margin-bottom: 3px;
+}
+
+.mood-option .label {
+    font-size: 0.7em;
+    color: var(--text-color);
+}
+
+.mood-option:hover {
+    transform: scale(1.1);
+}
+
+.mood-option.selected {
+    background-color: var(--accent-color);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    transform: scale(1.15);
+}
+
+/* Estilo para anotação de humor */
+#daily-mood-notes {
+    width: 100%;
+    min-height: 50px;
+    padding: 10px;
+    border: 1px solid var(--accent-color);
+    border-radius: 8px;
+    resize: vertical;
+    font-family: 'Quicksand', sans-serif;
+    box-sizing: border-box;
+    /* Adicionado para acomodar o botão 'OK' */
+    margin-bottom: 5px; 
+}
+
+/* --- Estilos para Botões de Treino --- */
+.workout-buttons-container {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.workout-option {
+    cursor: pointer;
+    padding: 10px;
+    transition: transform 0.2s, background-color 0.2s, border 0.2s;
+    border-radius: 8px;
+    background-color: var(--highlight-color); 
+    text-align: center;
+    flex-basis: 75px; 
+    border: 2px solid transparent;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.workout-option .icon {
+    font-size: 2.5em; 
+    display: block;
+    margin-bottom: 3px;
+}
+
+.workout-option .label {
+    font-size: 0.8em;
+    color: var(--text-color);
+    font-weight: 700;
+}
+
+.workout-option:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.workout-option.selected {
+    background-color: var(--primary-color); 
+    color: white;
+    border: 2px solid var(--accent-color);
+    transform: scale(1.05);
+}
+
+.workout-option.selected .label {
+    color: white;
+}
+
+/* --- Hábitos e Tarefas --- */
+.daily-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 5px; 
+}
+
+.habit-item, .task-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dashed #eee;
+    font-size: 1.1em;
+    position: relative;
+}
+
+.habit-item label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    flex-grow: 1;
+}
+
+.habit-item input[type="checkbox"] {
+    margin-right: 15px;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+
+/* --- Estilos para <details> de Anotações --- */
+.notes-accordion {
+    border: 1px solid var(--secondary-color);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    background-color: #fff;
+}
+
+.notes-accordion .accordion-header {
+    display: block; 
+    padding: 12px 15px;
+    cursor: pointer;
+    color: var(--text-color);
+    font-weight: 700;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1.1em;
+    transition: background-color 0.2s;
+}
+
+.notes-accordion[open] .accordion-header {
+    background-color: #f7f9fc;
+    border-bottom: 1px solid var(--secondary-color);
+}
+
+.notes-accordion .accordion-content {
+    padding: 15px;
+    font-size: 0.95em;
+    /* Para conter o botão flutuante */
+    overflow: hidden; 
+}
+
+#daily-food-notes {
+    width: 100%;
+    min-height: 80px;
+    padding: 8px;
+    border: 1px solid var(--secondary-color);
+    border-radius: 6px;
+    resize: vertical;
+    font-family: 'Quicksand', sans-serif;
+    box-sizing: border-box;
+    /* Adicionado para acomodar o botão 'OK' */
+    margin-bottom: 5px;
+}
+
+/* --- TAREFAS DE ESTUDO (Estilização de entrada) --- */
+.task-item textarea {
+    border: 1px solid transparent; 
+    background-color: transparent;
+    border-radius: 6px;
+    resize: vertical;
+    font-size: 1.1em;
+    font-family: 'Quicksand', sans-serif;
+    transition: border-color 0.3s, background-color 0.3s;
+    flex-grow: 1;
+    min-height: 25px;
+    padding: 5px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.task-item textarea:focus {
+    border-color: var(--accent-color);
+    background-color: #f7f9fc;
+}
+
+.task-item .complete-task-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+.task-item.completed textarea {
+    text-decoration: line-through;
+    color: #999;
+    background-color: transparent;
+}
+
+/* --- BOTÕES GERAIS E REMOVE --- */
+.action-btn {
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    font-family: 'Quicksand', sans-serif;
+    transition: background-color 0.2s, opacity 0.2s;
+}
+
+.action-btn:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--primary-color) 80%, #000000);
+}
+
+.action-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* NOVO: Estilo para botões pequenos 'OK' (Prompt 3 e 4) */
+.action-btn-small {
+    padding: 5px 10px;
+    margin-top: 5px;
+    background-color: var(--secondary-color); 
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-family: 'Quicksand', sans-serif;
+    transition: background-color 0.2s;
+    float: right; 
+    /* Garante que o botão fique na mesma linha ou logo abaixo do textarea */
+}
+
+.action-btn-small:hover {
+    background-color: color-mix(in srgb, var(--secondary-color) 80%, #000000);
+}
+
+
+.remove-btn {
+    background: none;
+    border: none;
+    color: var(--failure-color);
+    font-size: 1.5em;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+.remove-goal-btn {
+    right: 5px;
+}
+
+/* --- SEÇÃO DE ACOMPANHAMENTO SEMANAL (Restante) --- */
+.weekly-tracking-section {
+    background-color: var(--card-background);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.weekly-tracking-section h2 {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+    margin-top: 0;
+    font-size: 1.5em;
+}
+
+.tracking-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.tracking-table th, .tracking-table td {
+    border: 1px solid #eee;
+    padding: 8px;
+    text-align: center;
+    font-size: 0.9em;
+}
+
+.tracking-table thead th {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.tracking-table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.tracking-table td.completed {
+    background-color: var(--success-fade);
+    font-weight: 700;
+}
+
+.tracking-table td.today {
+    border: 2px solid var(--primary-color);
+}
+
+/* --- ACORDEÃO (Resumo) --- */
+.planner-accordion {
+    border: 1px solid var(--accent-color);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    background-color: var(--card-background);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.planner-accordion .accordion-header {
+    display: block; 
+    padding: 15px;
+    cursor: pointer;
+    color: var(--primary-color);
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2em;
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.2s;
+}
+
+.planner-accordion[open] .accordion-header {
+    border-bottom: 1px solid var(--accent-color);
+    background-color: #f9f9f9;
+}
+
+.planner-accordion .accordion-content {
+    padding: 15px;
+    font-size: 0.95em;
+}
+
+.planner-accordion .accordion-content h4 {
+    color: var(--secondary-color);
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+.planner-accordion .accordion-content pre {
+    white-space: pre-wrap;
+    background-color: #f7f7f7;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #eee;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.9em;
+}
+
+/* --- SEÇÃO DE CALENDÁRIO --- */
+.calendar-section {
+    background-color: var(--card-background);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.calendar-section h2 {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+    margin-top: 0;
+    font-size: 1.5em;
+}
+
+.month-selector {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0 20px 0;
+}
+
+.month-selector h3 {
+    margin: 0;
+    color: var(--secondary-color);
+    font-size: 1.3em;
+}
+
+.month-selector button {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-family: 'Quicksand', sans-serif;
+}
+
+.month-selector button:hover {
+    background-color: color-mix(in srgb, var(--accent-color) 80%, #000000);
+}
+
+#calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    text-align: center;
+}
+
+#calendar-grid .day-name {
+    font-weight: 700;
+    color: var(--primary-color);
+    padding: 5px 0;
+    font-size: 0.9em;
+}
+
+#calendar-grid .day-cell {
+    padding: 8px 4px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s, border 0.2s;
+    font-size: 0.9em;
+    color: var(--text-color);
+    min-height: 25px; 
+    position: relative;
+    border: 1px solid transparent; 
+}
+
+#calendar-grid .day-cell:hover:not(.empty-cell) {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+#calendar-grid .day-cell.selected-day {
+    border: 2px solid var(--primary-color);
+    background-color: color-mix(in srgb, var(--accent-color) 70%, #ffffff);
+    color: var(--text-color);
+}
+
+#calendar-grid .empty-cell {
+    background-color: transparent;
+    cursor: default;
+}
+
+#calendar-grid .event-marker {
+    background-color: var(--calendar-event-color);
+    color: white;
+    font-weight: 700;
+    border: 2px solid var(--primary-color);
+}
+
+.calendar-instruction {
+    font-size: 0.8em;
+    text-align: center;
+    margin-top: 15px;
+    color: #999;
+}
+
+#saved-calendar-events ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+#saved-calendar-events li {
+    padding: 8px;
+    margin-bottom: 5px;
+    border-bottom: 1px dashed #eee;
+    font-size: 0.95em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.remove-event-btn {
+    background: none;
+    border: none;
+    color: var(--failure-color);
+    font-size: 1em;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+/* --- ANIMAÇÕES --- */
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    opacity: 0;
+    animation: confetti-fall 5s ease-out forwards;
+}
+
+@keyframes confetti-fall {
+    0% { opacity: 1; transform: translateY(-100px) rotate(0deg); }
+    100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+}
+
+.firework-spark {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    animation: firework-explode 1.5s ease-out forwards;
+}
+
+@keyframes firework-explode {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(var(--x-end), var(--y-end)) scale(0); }
+}
+
+.reward-star {
+    position: absolute;
+    font-size: 1.5em;
+    right: 50%;
+    top: -10px;
+    animation: reward-pop 1s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes reward-pop {
+    0% { transform: scale(0.5); opacity: 0; }
+    50% { transform: scale(1.5); opacity: 1; }
+    100% { transform: translateY(-30px) scale(0.5); opacity: 0; }
+}
+
+.heart-animation {
+    position: absolute;
+    font-size: 2em;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    animation: heart-fly 1.2s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes heart-fly {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+    100% { opacity: 0; transform: translate(-50%, -100px) scale(0.8); }
+}

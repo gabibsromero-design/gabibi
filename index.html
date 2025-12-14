@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planner de Hábitos e Metas 2026</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Quicksand:wght[400;700]&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <h1>✨ Meu Planner 2026: Hábitos e Metas ✨</h1>
+    </header>
+
+    <div class="planner-container">
+        
+        <aside class="left-sidebar">
+            <section class="goals-section">
+                <h2>🎯 Metas do 1º Semestre</h2>
+                <div id="goals-list-container">
+                    </div>
+                <button id="add-goal-btn" class="action-btn">+ Adicionar Nova Meta</button>
+            </section>
+            
+            <section class="weekly-tracking-section">
+                <h2>📊 Acompanhamento Semanal</h2>
+                <div id="habit-tracking-summary" style="margin-bottom: 15px;">
+                    </div>
+                <div class="tracking-table-container">
+                    <table id="habit-tracking-table" class="tracking-table">
+                        <thead>
+                            <tr>
+                                <th>Dia</th>
+                                <th>Med.</th>
+                                <th>Água</th>
+                                <th>Skin</th>
+                                <th>Ativ.</th>
+                                <th>Estudo</th>
+                                <th>%</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+                </div>
+                <div id="habit-count-summary" style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed #ddd;">
+                    <h3>Contagem de Conclusões de Hábitos (Últimos 7 dias):</h3>
+                    <ul id="habit-count-list"></ul>
+                </div>
+            </section>
+            
+            <section class="calendar-section">
+                <h2>🗓️ Calendário 2026: Provas & Trabalhos</h2>
+                <div class="month-selector">
+                    <button id="prev-month-btn">« Anterior</button>
+                    <h3 id="current-month-year"></h3>
+                    <button id="next-month-btn">Próximo »</button>
+                </div>
+                <div id="calendar-grid">
+                    </div>
+                <p class="calendar-instruction">* Clique para marcar/desmarcar datas de provas/trabalhos.</p>
+                <div id="calendar-event-notes-container" style="margin-top: 20px; display: none;">
+                    <h4>Evento para <span id="selected-calendar-date"></span>:</h4>
+                    <textarea id="calendar-event-notes-textarea" placeholder="Descreva o evento (Ex: Prova de Matemática, Apresentação de TCC, Consulta médica...)" rows="3"></textarea>
+                    <button id="save-calendar-event-btn" class="action-btn" style="margin-top: 5px;">Salvar Evento</button>
+                </div>
+                <div id="saved-calendar-events" style="margin-top: 20px;">
+                    <h3>Eventos Marcados:</h3>
+                    <ul id="calendar-events-list"></ul>
+                </div>
+            </section>
+        </aside>
+
+        <main class="daily-planner">
+            <div class="reward-counter-box">
+                <h3>⭐ Recompensas do Dia: <span id="reward-counter">0</span></h3>
+                <h3 style="margin-top: 10px;">🏆 Recompensas Totais: <span id="total-reward-counter">0</span></h3>
+            </div>
+
+            <div class="daily-flex-container"> 
+                
+                <div class="day-card daily-section" id="daily-habits-card">
+                    <h3 class="day-title">🧘 HÁBITOS DIÁRIOS</h3>
+                    <div class="daily-checklist">
+                        <div class="habit-item"><label><input type="checkbox" data-habit="medicamentos"> 💊 Tomar medicamentos</label></div>
+                        <div class="habit-item"><label><input type="checkbox" data-habit="agua"> 💧 Beber 2L de água</label></div>
+                        <div class="habit-item"><label><input type="checkbox" data-habit="skincare"> 🧖‍♀️ Skin Care/Rotina Matinal</label></div>
+                        <div class="habit-item"><label><input type="checkbox" data-habit="atividade"> 💪 Atividade física (30 min+)</label></div>
+                        <div class="habit-item"><label><input type="checkbox" data-habit="estudo"> 📚 Estudar/Ler (1h+)</label></div>
+                    </div>
+                </div>
+
+                <div class="day-card daily-section" id="goals-tasks-card">
+                    <h3 class="day-title">✅ TAREFAS DO DIA</h3>
+                    <div id="tasks-list-container">
+                        </div>
+                    <button id="add-task-btn" class="action-btn">+ Adicionar Nova Tarefa</button>
+                </div>
+            </div> 
+            
+            <div class="day-card">
+                <h3 class="day-title">📝 ANOTAÇÕES DO DIA</h3>
+                
+                <details class="notes-accordion">
+                    <summary class="accordion-header">
+                        🥗 Anotação de Alimentação
+                    </summary>
+                    <div class="accordion-content">
+                        <textarea id="daily-food-notes" placeholder="Descreva o que comeu e o quanto foi saudável..." rows="4"></textarea>
+                        <button id="save-food-notes-btn" class="action-btn-small">OK</button> 
+                    </div>
+                </details>
+                
+                <details class="notes-accordion" style="margin-top: 10px;">
+                    <summary class="accordion-header">
+                        🏋️ Anotação de Treino/Atividade
+                    </summary>
+                    <div class="accordion-content">
+                        <div class="workout-buttons-container" id="workout-buttons-container">
+                        </div>
+                        <input type="hidden" id="daily-workout-type" value=""> 
+                    </div>
+                </details>
+            </div>
+            
+
+            <div class="day-card" id="productivity-mood-card">
+                <div class="productivity-ruler-container">
+                    <label for="productivity-slider" style="font-weight: 700; margin-bottom: 5px; display: block;">📈 PRODUTIVIDADE DE HOJE</label>
+                    <input type="range" id="productivity-slider" min="1" max="5" value="3">
+                    <div class="productivity-labels">
+                        <span>Péssimo</span>
+                        <span>Ruim</span>
+                        <span>Neutro</span>
+                        <span>Bom</span>
+                        <span>Ótimo</span>
+                    </div>
+                    <div id="current-productivity-text" class="current-productivity-text">Neutro (3)</div>
+                </div>
+                
+                <hr style="margin-top: 20px; margin-bottom: 20px;">
+                
+                <div class="mood-selector-container">
+                    <h3 class="day-title" style="border-bottom: none; margin-bottom: 10px;">😊 COMO VOCÊ SE SENTIU HOJE?</h3>
+                    <div class="mood-options" id="mood-options-container">
+                        </div>
+                    <div id="mood-notes-container" style="margin-top: 15px;"> 
+                         <textarea id="daily-mood-notes" placeholder="Descreva sua emoção ou faça uma breve anotação de humor..."></textarea>
+                         <button id="save-mood-notes-btn" class="action-btn-small">OK</button>
+                    </div>
+                </div>
+            </div>
+            
+            <hr>
+
+            <details class="planner-accordion tracking-accordion">
+                <summary class="accordion-header">
+                    ✨ Resumo
+                </summary>
+                <div class="accordion-content" id="productivity-summary-container">
+                    <p style="font-style: italic;">Carregando resumo...</p>
+                    </div>
+            </details>
+            
+        </main>
+    </div>
+
+    <div id="confetti-container" class="confetti-container"></div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
